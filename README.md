@@ -11,9 +11,9 @@
 ![Target: Android Mobile](https://img.shields.io/badge/Target-Android_Mobile-D97706?style=flat-square)
 ![Repository: Public Code Showcase](https://img.shields.io/badge/Repository-Public_Code_Showcase-6D28D9?style=flat-square)
 
-[![Watch Video Demo on YouTube](https://img.shields.io/badge/Watch_Video_Demo_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](YOUTUBE_DEMO_URL)
+[![Watch Video Demo on YouTube](https://img.shields.io/badge/Watch_Video_Demo_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)]()
 
-[Overview](#overview) · [Architecture](#architecture) · [Showcased Modules](#showcased-gdscript-modules) · [Tech Stack](#tech-stack) · [Repository Structure](#repository-structure) · [Watch Video Demo on YouTube](YOUTUBE_DEMO_URL)
+[Overview](#overview) · [Architecture](#architecture) · [Showcased Modules](#showcased-gdscript-modules) · [Tech Stack](#tech-stack) · [Repository Structure](#repository-structure) · [Watch Video Demo on YouTube](https://youtu.be/mI7ehAPlNXQ)
 
 <br/>
 
