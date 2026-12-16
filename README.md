@@ -11,13 +11,13 @@
 ![Target: Android Mobile](https://img.shields.io/badge/Target-Android_Mobile-D97706?style=flat-square)
 ![Repository: Public Code Showcase](https://img.shields.io/badge/Repository-Public_Code_Showcase-6D28D9?style=flat-square)
 
-[![Watch Video Demo on YouTube](https://img.shields.io/badge/Watch_Video_Demo_on_YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/mI7ehAPlNXQ)
-
-[Overview](#overview) · [Architecture](#architecture) · [Showcased Modules](#showcased-gdscript-modules) · [Tech Stack](#tech-stack) · [Repository Structure](#repository-structure) · [Watch Video Demo on YouTube](https://youtu.be/mI7ehAPlNXQ)
-
-<br/>
+[![Watch Video Demo](https://img.shields.io/badge/Watch_Video_Demo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/mI7ehAPlNXQ)
 
 ![Game Guesser Mobile Preview](assets/preview.png)
+
+[Overview](#overview) · [Architecture](#architecture) · [Showcased Modules](#showcased-gdscript-modules) · [Tech Stack](#tech-stack) · [Repository Structure](#repository-structure)
+
+**Godot 4 Expert System · Deterministic Forward Chaining · Procedural DSP Audio**
 
 </div>
 
@@ -28,7 +28,7 @@
 
 **Game Guesser Mobile** is an offline-first interactive expert system built on **Godot 4 (GDScript)** that recommends one of 48 curated mobile games through a spoiler-free sequence of 13 binary decisions (1 explicit opt-in + 12 deterministic A-vs-B preference comparisons). Instead of relying on opaque heuristics or external APIs, every session is backed by a formally verified decision graph, an explainable forward-chaining proof (`If … and if …, then …`), an interactive Bezier branching map, crash-safe local persistence, and zero-asset procedural ambient audio.
 
-- **Video Walkthrough:** [Watch Video Demo on YouTube](YOUTUBE_DEMO_URL)
+- **Video Walkthrough:** [Watch Video Demo on YouTube](https://youtu.be/mI7ehAPlNXQ)
 
 ### Core Engineering Highlights
 
@@ -68,24 +68,24 @@ flowchart TD
     Data[("External Decision Graph JSON\n(116 Nodes · 48 Outcomes · Private)")]
     Disk[("Portable / User JSON Saves\n(.tmp / .bak / .corrupt)")]
 
-    Data -- "Loaded & formally verified" --> DS
-    DS -- "Deterministic replay()" --> PS
-    PS -- "Atomic write & crash recovery" --> Disk
-    DS -- "Topology & nodes" --> BB
-    PS -- "Visited edges & unlocked outcomes" --> BB
-    UI -- "Answers & session state" --> DS
-    UI -- "Drafts, archive & settings" --> PS
-    UI -- "Mood, volume & ducking" --> AA
-    UI -- "Premiere gate & skip lifecycle" --> CP
-    CP -. "Disables ambience during playback" .-> AA
+    Data -->|"Loaded and formally verified"| DS
+    DS -->|"Deterministic replay()"| PS
+    PS -->|"Atomic write and crash recovery"| Disk
+    DS -->|"Topology and nodes"| BB
+    PS -->|"Visited edges and unlocked outcomes"| BB
+    UI -->|"Answers and session state"| DS
+    UI -->|"Drafts, archive and settings"| PS
+    UI -->|"Mood, volume and ducking"| AA
+    UI -->|"Premiere gate and skip lifecycle"| CP
+    CP -.->|"Disables ambience during playback"| AA
 ```
 
 ### Decision Inquiry & Forward-Chaining Pipeline
 
 ```mermaid
 flowchart LR
-    A["Q000 Opt-In"] -- "No" --> EX["EXIT_PC\n(Non-Game Terminal)"]
-    A -- "Yes" --> B["12 Anonymous A-vs-B\nComparisons"]
+    A["Q000 Opt-In"] -->|"No"| EX["EXIT_PC\n(Non-Game Terminal)"]
+    A -->|"Yes"| B["12 Anonymous A-vs-B\nComparisons"]
     B --> C["DecisionStore.replay()\n(Canonical Step Trace)"]
     C --> D["ProgressStore.complete_run()\n(Atomic Save + Unlock)"]
     D --> E["CutscenePlayer\n(Premiere Gate + Fade)"]
